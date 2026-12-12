@@ -1,7 +1,31 @@
 import java.util.Scanner;
 public class Calculator {
+    float ans = 0;
+    public float performAddition(float a, float b) {
+        ans = a + b;
+        return ans;
+    }
+    public float performSubtraction(float a, float b) {
+        ans = a - b;
+        return ans;
+
+    }
+    public float performMultiplication(float a, float b) {
+        ans = a * b;
+        return ans;
+    }
+    public float performDivision(float a, float b) {
+        if (b != 0) {
+            ans = a / b;
+            return ans;
+        } else {
+            System.out.println("Cannot divided by zero");
+            return 0;
+        }
+    }
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
+        Calculator cal = new Calculator();
         float a = 0, b = 0, ans = 0;
         int op = 0;
 
@@ -33,31 +57,31 @@ public class Calculator {
             }
             System.out.println("Enter first number:");
             while (!s.hasNextFloat()) {
-                System.out.println("Invalid input! Please enter a valid positive number.");
+                System.out.println("Invalid input! Please enter a valid number.");
                 s.next();
                 System.out.println("Enter a first number again:");
             }
             a =s.nextFloat();
             System.out.println("Enter second number:");
             while (!s.hasNextFloat()) {
-                System.out.println("Invalid input! Please enter a valid positive number.");
+                System.out.println("Invalid input! Please enter a valid number.");
                 s.next();
                 System.out.println("Enter a second number again:");
             }
             b =s.nextFloat();
 
             if (op == 1) {
-                ans = a+b;
+                ans = cal.performAddition(a,b);
                 System.out.println("Addition is " + ans);
             } else if (op == 2) {
-                ans = a - b;
+                ans = cal.performSubtraction(a,b);
                 System.out.println("Subtraction is " + ans);
             } else if (op == 3) {
-                ans = a * b;
+                ans = cal.performMultiplication(a,b);
                 System.out.println("Multiplication is " + ans);
             } else if (op == 4) {
                 if (b != 0) {
-                    ans = a / b;
+                    ans = cal.performDivision(a,b);
                     System.out.println("Division is " + ans);
                 } else {
                     System.out.println("Cannot divide by zero");
